@@ -11,7 +11,7 @@ sealed interface HintResult {
 
 class HintProvider(private val validator: MoveValidator) {
     fun hint(state: GameState): HintResult =
-        when (val result = Solver(validator, nodeBudget = 40_000, weight = 3).solve(state)) {
+        when (val result = Solver(validator, nodeBudget = 25_000, weight = 3).solve(state)) {
             is SolveResult.Solved -> result.moves.firstOrNull()?.let(HintResult::Suggestion) ?: HintResult.NotFound
             SolveResult.Unsolvable -> HintResult.DeadEnd
             // Too complex to decide in time: any useful move is better than no answer.

@@ -1,0 +1,13 @@
+# Copy to monetization.properties (ignored by Git) or export the same names as environment variables.
+# Only release builds read the AdMob values; debug builds always use Google's test IDs.
+# Leave everything empty to ship a build without ads.
+ADMOB_APP_ID=
+ADMOB_REWARDED_ID=
+ADMOB_INTERSTITIAL_ID=
+# In-app product IDs as created in Play Console. Defaults: remove_ads / premium
+BILLING_REMOVE_ADS_ID=
+BILLING_PREMIUM_ID=
+# Base64 licence key (Play Console > Monetise > Licensing). Enables local signature checks.
+PLAY_LICENSE_KEY=
+# Shown on the About screen when set. Required by Google Play when ads are enabled.
+PRIVACY_POLICY_URL=

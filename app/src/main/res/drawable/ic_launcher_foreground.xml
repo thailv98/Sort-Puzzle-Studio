@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Orange -->
+    <path android:fillColor="#FF9A22" android:strokeColor="#B85A08" android:strokeWidth="1.6" android:pathData="M67,33a13,13 0,1 0,0.01 0z" />
+    <path android:fillColor="#58B63C" android:strokeColor="#2F7D2B" android:strokeWidth="1.2" android:pathData="M67,34c2,-6 8,-8 13,-6c-2,5 -7,8 -13,6z" />
+    <!-- Apple -->
+    <path android:fillColor="#EE3B36" android:strokeColor="#8E1420" android:strokeWidth="1.6"
+        android:pathData="M42,33c5,-4 16,-2 16,9c0,9 -7,15 -12,14c-2,-0.8 -4,-0.8 -6,0c-5,1 -13,-5 -13,-14c0,-11 10,-13 15,-9z" />
+    <path android:strokeColor="#7A4A25" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M42,34c0,-4 1,-6 3,-8" />
+    <path android:fillColor="#58B63C" android:strokeColor="#2F7D2B" android:strokeWidth="1.2" android:pathData="M44,31c2,-6 8,-7 12,-5c-2,5 -7,7 -12,5z" />
+    <path android:fillColor="#99FFFFFF" android:pathData="M33,38c1,-2.500 4,-3.500 5,-2.500c0,1.500 -3,4.500 -5,2.500z" />
+    <!-- Basket -->
+    <path android:fillColor="#D9A050" android:strokeColor="#7A4A20" android:strokeWidth="1.8" android:strokeLineJoin="round"
+        android:pathData="M27,54h54l-5,25a4,4 0,0 1,-4 3h-36a4,4 0,0 1,-4 -3z" />
+    <path android:strokeColor="#99A56A2A" android:strokeWidth="1.8" android:pathData="M29.500,63h49M31,72h46M40,55l2.500,27M54,55v27M68,55l-2.500,27" />
+    <path android:fillColor="#F7D392" android:strokeColor="#7A4A20" android:strokeWidth="1.8"
+        android:pathData="M27,50h54a3.500,3.500 0,0 1,0 7h-54a3.500,3.500 0,0 1,0 -7z" />
+    <!-- Smile -->
+    <path android:fillColor="#3B2430" android:pathData="M46,65a2.200,2.800 0,1 0,0.01 0zM62,65a2.200,2.800 0,1 0,0.01 0z" />
+    <path android:strokeColor="#3B2430" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M50,72q4,4 8,0" />
+</vector>
