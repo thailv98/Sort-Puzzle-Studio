@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -58,7 +59,6 @@ import com.sortpuzzle.engine.LevelConfig
 import com.sortpuzzle.engine.Mechanic
 import com.sortpuzzle.engine.ScoreCalculator
 import com.sortpuzzle.studio.R
-import com.sortpuzzle.studio.audio.Sfx
 import com.sortpuzzle.studio.data.Booster
 import com.sortpuzzle.studio.data.Economy
 import com.sortpuzzle.studio.data.WinSummary
@@ -265,7 +265,7 @@ private fun Banner(ui: GameUiState, message: Int?, modifier: Modifier = Modifier
         ui.selected == hint.from -> R.string.tutorial_drop
         else -> R.string.tutorial_pick
     }
-    var last by remember { mutableStateOf(R.string.tutorial_pick) }
+    var last by remember { mutableIntStateOf(R.string.tutorial_pick) }
     if (text != null) last = text
     AnimatedVisibility(text != null, modifier, enter = fadeIn() + slideInVertically { it / 2 }, exit = fadeOut() + slideOutVertically { it / 2 }) {
         Panel(Modifier.widthIn(max = 420.dp).semantics { liveRegion = LiveRegionMode.Polite }, padding = 12.dp) {

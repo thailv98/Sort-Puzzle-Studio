@@ -72,6 +72,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -118,7 +119,7 @@ fun ChunkyButton(
     ) {
         Row(
             Modifier
-                .offset(y = 5.dp - depth)
+                .offset { IntOffset(0, (5.dp - depth).roundToPx()) }
                 .background(Brush.verticalGradient(listOf(face.tint(.28f), face)), shape)
                 .border(2.dp, Color.White.copy(alpha = .45f), shape)
                 .padding(contentPadding),
@@ -253,13 +254,13 @@ fun DrawScope.drawStar(center: Offset, radius: Float, filled: Boolean) {
 }
 
 @Composable
-fun StarIcon(size: Dp, filled: Boolean = true, modifier: Modifier = Modifier) =
+fun StarIcon(size: Dp, modifier: Modifier = Modifier, filled: Boolean = true) =
     Canvas(modifier.size(size)) { drawStar(center.copy(y = center.y + this.size.height * .03f), this.size.minDimension * .42f, filled) }
 
 @Composable
 fun StarRow(stars: Int, size: Dp, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.a11y_stars, stars)
-    Row(modifier.clearAndSetSemantics { contentDescription = label }) { repeat(3) { StarIcon(size, it < stars) } }
+    Row(modifier.clearAndSetSemantics { contentDescription = label }) { repeat(3) { StarIcon(size, filled = it < stars) } }
 }
 
 /** Headline with a solid outline, readable on any scenery. */

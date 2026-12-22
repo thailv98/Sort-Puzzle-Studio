@@ -83,7 +83,7 @@ android {
     }
 
     androidResources {
-        // The level pack and music are read often; both are already small.
+        // SoundPool and MediaPlayer open the files directly, which needs them stored uncompressed.
         noCompress += "ogg"
     }
 

@@ -17,14 +17,12 @@ import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import com.sortpuzzle.studio.game.ContainerStyle
 import com.sortpuzzle.studio.game.GameDefinition
-import com.sortpuzzle.studio.game.LocalGame
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -77,14 +75,14 @@ class SpriteSheet(private val game: GameDefinition) {
 
 val LocalSprites = staticCompositionLocalOf<SpriteSheet> { error("SpriteSheet not provided") }
 
-/** A catalogue item with its name as the accessibility label, or decorative when [described] is false. */
+/** A decorative picture of a catalogue item. */
 @Composable
-fun ItemImage(type: Int, size: Dp, modifier: Modifier = Modifier, described: Boolean = false) {
+fun ItemImage(type: Int, size: Dp, modifier: Modifier = Modifier) {
     val px = with(LocalDensity.current) { size.toPx().roundToInt() }
     val sprites = LocalSprites.current
     Image(
         bitmap = remember(sprites, type, px) { sprites.item(type, px) },
-        contentDescription = if (described) stringResource(LocalGame.current.items[type].name) else null,
+        contentDescription = null,
         modifier = modifier.size(size),
     )
 }
