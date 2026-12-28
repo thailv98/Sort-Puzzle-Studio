@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- INTERNET, ACCESS_NETWORK_STATE, AD_ID and BILLING are merged in by the ads and billing libraries. -->
+    <!-- The app needs no permissions of its own; the billing library merges in what it uses. -->
 
     <application
         android:name=".SortApplication"
@@ -22,9 +22,5 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="${adMobAppId}" />
     </application>
 </manifest>

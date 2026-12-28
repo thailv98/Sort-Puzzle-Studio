@@ -26,9 +26,8 @@ interface StoreManager {
     fun restore()
 }
 
-data class StoreConfig(val removeAdsId: String, val premiumId: String, val licenseKey: String) {
-    val productIds: List<String> get() = listOf(removeAdsId, premiumId)
+data class StoreConfig(val premiumId: String, val licenseKey: String) {
+    val productIds: List<String> get() = listOf(premiumId)
 
-    fun entitlementsFor(owned: Collection<String>) =
-        Entitlements(adsRemoved = removeAdsId in owned, premium = premiumId in owned)
+    fun entitlementsFor(owned: Collection<String>) = Entitlements(premium = premiumId in owned)
 }

@@ -9,7 +9,7 @@ Kotlin, Jetpack Compose, no backend. It is also the base for further sort games 
 - Tap or drag; undo, hint, shuffle, extra basket, restart
 - Stars, coins, achievements, daily rewards, tutorial
 - Original vector art, sound effects and music, all generated from code in this repository
-- Works fully offline; AdMob and Google Play Billing are optional
+- No ads, works fully offline; Google Play Billing is optional
 
 ## Quick start
 

@@ -1,7 +1,6 @@
 package com.sortpuzzle.studio.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -46,7 +45,6 @@ import com.sortpuzzle.studio.R
 import com.sortpuzzle.studio.audio.Sfx
 import com.sortpuzzle.studio.data.LevelsState
 import com.sortpuzzle.studio.game.LocalGame
-import com.sortpuzzle.studio.monetization.AdsManager
 import com.sortpuzzle.studio.ui.Result
 import com.sortpuzzle.studio.ui.components.CoinIcon
 import com.sortpuzzle.studio.ui.components.GameIcons
@@ -66,7 +64,6 @@ import kotlin.random.Random
 fun ResultScreen(
     result: Result,
     menu: MenuViewModel,
-    ads: AdsManager,
     onNext: (Int?) -> Unit,
     onHome: () -> Unit,
 ) {
@@ -74,10 +71,7 @@ fun ResultScreen(
     val manager = (menu.levels.collectAsStateWithLifecycle().value as? LevelsState.Ready)?.manager
     val world = game.world(manager?.level(result.level)?.world ?: game.worlds.first().id)
     val next = manager?.next(result.level)
-    val adReady by ads.rewardedReady.collectAsStateWithLifecycle()
-    val activity = LocalActivity.current
     val sfx = LocalSfx.current
-    var doubled by rememberSaveable { mutableStateOf(false) }
     var celebrated by rememberSaveable { mutableStateOf(false) }
 
     val stars = remember { List(3) { Animatable(if (celebrated) 1f else 0f) } }
@@ -125,26 +119,13 @@ fun ResultScreen(
                     }
                     ResultLine(stringResource(R.string.reward)) {
                         CoinIcon(26.dp)
-                        Text("+${if (doubled) result.coins * 2 else result.coins}", color = GameColors.GoldDeep, style = MaterialTheme.typography.titleLarge)
+                        Text("+${result.coins}", color = GameColors.GoldDeep, style = MaterialTheme.typography.titleLarge)
                     }
                     if (result.isBest) Text(
                         stringResource(R.string.new_best), Modifier.align(Alignment.CenterHorizontally),
                         color = GameColors.Red, style = MaterialTheme.typography.titleMedium,
                     )
                 }
-                if (adReady && !doubled && activity != null) TextButtonChunky(
-                    stringResource(R.string.double_coins),
-                    {
-                        ads.showRewarded(activity) { earned ->
-                            if (earned) {
-                                doubled = true
-                                menu.grantCoins(result.coins)
-                                sfx(Sfx.COIN, 1f)
-                            }
-                        }
-                    },
-                    Modifier.fillMaxWidth().testTag("double"), GameColors.Purple, GameIcons.Video,
-                )
                 if (next != null) TextButtonChunky(stringResource(R.string.next_level), { onNext(next.id) }, Modifier.fillMaxWidth().testTag("next"), icon = GameIcons.Play)
                 else if (manager != null) {
                     OutlinedTitle(stringResource(R.string.campaign_done), style = MaterialTheme.typography.titleLarge, strokeWidth = 5.dp)

@@ -31,9 +31,7 @@ data class DailyState(val lastClaimDay: Long? = null, val streak: Int = 0)
 
 /** Things the player bought. Google Play is the source of truth; this copy keeps them usable offline. */
 @Serializable
-data class Entitlements(val adsRemoved: Boolean = false, val premium: Boolean = false) {
-    val adFree: Boolean get() = adsRemoved || premium
-}
+data class Entitlements(val premium: Boolean = false)
 
 /** Everything that is saved. New fields need defaults so that older saves keep loading. */
 @Serializable
@@ -50,7 +48,6 @@ data class PlayerProgress(
     /** Null follows the world's own style. */
     val containerStyle: String? = null,
     val session: GameSession? = null,
-    val winsSinceInterstitial: Int = 0,
 ) {
     val completedLevels: Set<Int> get() = results.keys
     val totalStars: Int get() = results.values.sumOf { it.stars }

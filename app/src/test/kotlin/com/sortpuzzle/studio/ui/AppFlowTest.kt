@@ -28,11 +28,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.sortpuzzle.engine.Mechanic
 import com.sortpuzzle.studio.AppContainer
-import com.sortpuzzle.studio.FakeAds
 import com.sortpuzzle.studio.FakeShop
 import com.sortpuzzle.studio.MemoryStore
 import com.sortpuzzle.studio.data.Booster
-import com.sortpuzzle.studio.data.Entitlements
 import com.sortpuzzle.studio.data.LevelResult
 import com.sortpuzzle.studio.data.PlayerProgress
 import com.sortpuzzle.studio.monetization.StoreMessage
@@ -49,12 +47,11 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import java.io.File
 
-/** Drives the real app through its real navigation. Only storage, ads and billing are replaced. */
+/** Drives the real app through its real navigation. Only storage and billing are replaced. */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xhdpi")
 class AppFlowTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
-    private val ads = FakeAds()
     private val shop = FakeShop()
     private lateinit var store: MemoryStore
 
@@ -64,7 +61,7 @@ class AppFlowTest {
 
     private fun launch(progress: PlayerProgress = PlayerProgress()) {
         store = MemoryStore(progress)
-        val container = AppContainer(ApplicationProvider.getApplicationContext(), store = store, ads = ads, shop = shop)
+        val container = AppContainer(ApplicationProvider.getApplicationContext(), store = store, shop = shop)
         rule.setContent { SortGameApp(container) }
     }
 
@@ -110,19 +107,11 @@ class AppFlowTest {
         rule.mainClock.advanceTimeBy(1_500)
         shot("result")
         assertEquals(3, saved.results.getValue(1).stars)
-        assertTrue("ads start only after the first win", ads.starts > 0)
-        assertEquals(0, ads.interstitials)
         node("next").performScrollTo().tap()
         awaitText("Level 2")
         rule.onNodeWithContentDescription("Back").tap()
         await("play")
         shot("home")
-    }
-
-    @Test fun `ads do not start before the first win`() {
-        launch()
-        await("container_0")
-        assertEquals(0, ads.starts)
     }
 
     @Test fun `fruit can be dragged between baskets`() {
@@ -148,7 +137,6 @@ class AppFlowTest {
 
     @Test fun `boosters, shop dialog and restart work in a level`() {
         launch(veteran(12).copy(boosters = mapOf(Booster.HINT to 1, Booster.EXTRA_CONTAINER to 1), coins = 60))
-        ads.rewardedReady.value = true
         await("play"); node("play").tap(); await("container_0")
         rule.onNodeWithContentDescription("Restart").assertIsNotEnabled()
         booster("HINT")
@@ -157,9 +145,9 @@ class AppFlowTest {
         booster("EXTRA_CONTAINER")
         await("container_${shippedLevels[12].containers.size}")
         booster("SHUFFLE")
-        await("watch_ad")
+        await("buy_booster")
         shot("get_booster")
-        node("watch_ad").tap()
+        node("buy_booster").tap()
         awaitSave { saved.boosterCount(Booster.SHUFFLE) == 1 }
         booster("SHUFFLE")
         awaitSave { saved.boosterCount(Booster.SHUFFLE) == 0 }
@@ -228,7 +216,7 @@ class AppFlowTest {
     }
 
     @Test fun `shop sells boosters, styles and products`() {
-        shop.state.value = StoreState.Ready(listOf(StoreProduct("remove_ads", "$2.99"), StoreProduct("premium", "$5.99")))
+        shop.state.value = StoreState.Ready(listOf(StoreProduct("premium", "$5.99")))
         launch(veteran(30, coins = 60))
         await("shop"); node("shop").tap()
         shot("shop")
@@ -252,23 +240,6 @@ class AppFlowTest {
         await("shop"); node("shop").tap()
         node("store_retry").performScrollTo().assertIsDisplayed()
         shot("shop_offline")
-    }
-
-    @Test fun `interstitials respect the policy`() {
-        launch(veteran(19).copy(winsSinceInterstitial = 2))
-        await("play"); node("play").tap(); await("container_0")
-        play(20)
-        await("home"); node("home").performScrollTo().tap()
-        assertEquals(1, ads.interstitials)
-        awaitSave { saved.winsSinceInterstitial == 0 }
-    }
-
-    @Test fun `players without ads see no interstitials`() {
-        launch(veteran(19).copy(winsSinceInterstitial = 9, entitlements = Entitlements(adsRemoved = true)))
-        await("play"); node("play").tap(); await("container_0")
-        play(20)
-        await("home"); node("home").performScrollTo().tap()
-        assertEquals(0, ads.interstitials)
     }
 
     @Test fun `finishing the last level ends the campaign`() {

@@ -10,7 +10,6 @@ import com.sortpuzzle.engine.SolveResult
 import com.sortpuzzle.engine.GameState
 import com.sortpuzzle.engine.Move
 import com.sortpuzzle.studio.data.PlayerProgress
-import com.sortpuzzle.studio.monetization.AdsManager
 import com.sortpuzzle.studio.monetization.StoreManager
 import com.sortpuzzle.studio.monetization.StoreMessage
 import com.sortpuzzle.studio.monetization.StoreState
@@ -26,17 +25,6 @@ class MemoryStore(initial: PlayerProgress = PlayerProgress()) : DataStore<Player
     private val lock = Mutex()
     override suspend fun updateData(transform: suspend (t: PlayerProgress) -> PlayerProgress): PlayerProgress =
         lock.withLock { transform(data.value).also { data.value = it } }
-}
-
-class FakeAds(ready: Boolean = false, private val earn: Boolean = true) : AdsManager {
-    override val rewardedReady = MutableStateFlow(ready)
-    override val privacyOptionsRequired = MutableStateFlow(false)
-    var starts = 0
-    var interstitials = 0
-    override fun start(activity: Activity) { starts++ }
-    override fun showRewarded(activity: Activity, onResult: (Boolean) -> Unit) = onResult(earn)
-    override fun showInterstitial(activity: Activity, onShown: () -> Unit) { interstitials++; onShown() }
-    override fun showPrivacyOptions(activity: Activity) = Unit
 }
 
 class FakeShop(initial: StoreState = StoreState.Unavailable) : StoreManager {

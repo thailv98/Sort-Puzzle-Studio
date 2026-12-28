@@ -23,7 +23,6 @@ import com.sortpuzzle.studio.data.Booster
 import com.sortpuzzle.studio.data.LevelRepository
 import com.sortpuzzle.studio.data.LevelsState
 import com.sortpuzzle.studio.data.ProgressManager
-import com.sortpuzzle.studio.data.Reward
 import com.sortpuzzle.studio.data.WinSummary
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
@@ -355,13 +354,6 @@ class GameViewModel(
                 emit(GameEvent.Sound(Sfx.ERROR))
             }
         }
-    }
-
-    /** Called after a rewarded ad was watched to the end. */
-    fun onBoosterEarned(booster: Booster) {
-        persistScope.launch { progress.grant(Reward(boosters = mapOf(booster to 1))) }
-        emit(GameEvent.Sound(Sfx.COIN))
-        dismissOverlay()
     }
 
     fun dismissOverlay() {

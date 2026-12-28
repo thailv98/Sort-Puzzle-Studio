@@ -71,7 +71,6 @@ class ProgressManager(private val store: DataStore<PlayerProgress>, scope: Corou
     suspend fun markMechanicSeen(mechanic: Mechanic) = update { it.copy(seenMechanics = it.seenMechanics + mechanic) }
     suspend fun setContainerStyle(id: String?) = update { it.copy(containerStyle = id) }
     suspend fun setEntitlements(entitlements: Entitlements) = update { it.copy(entitlements = entitlements) }
-    suspend fun resetInterstitialCounter() = update { it.copy(winsSinceInterstitial = 0) }
 
     /** Erases the campaign but keeps purchases and settings. */
     suspend fun resetProgress() = update {

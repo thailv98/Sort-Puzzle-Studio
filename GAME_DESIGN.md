@@ -64,10 +64,7 @@ Basket styles unlock at 0, 20, 60, 120 and 200 stars.
 
 ## Monetization
 
-- **Rewarded ads** (optional): one booster when out of stock, or double coins after a win.
-- **Interstitials**: from level 6, after at least 3 wins, at least 150 seconds apart, only when leaving the result screen.
-- **Remove ads** (one-time purchase): no interstitials. Rewarded ads stay available.
-- **Premium** (one-time purchase): no interstitials, all basket styles, double daily gifts.
-- Consent and ads are not touched until the first level has been won.
+- The game contains no ads.
+- **Premium** (one-time purchase): all basket styles and double daily gifts.
 
-All limits live in `InterstitialPolicy`, `Economy` and `DailyRewards`.
+Prices and rewards live in `Economy` and `DailyRewards`.

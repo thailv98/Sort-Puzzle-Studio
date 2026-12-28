@@ -45,18 +45,17 @@ only reused if it still matches the level.
 `BoardAnimator` and are read only while drawing, so animation causes no recomposition. `BoardLayout` picks the number of
 rows that gives the largest items. Invisible semantic nodes provide one element per basket for TalkBack and tests.
 
-**Dependencies.** `AppContainer` wires everything by hand; tests pass their own store, ads and shop.
+**Dependencies.** `AppContainer` wires everything by hand; tests pass their own store and shop.
 
-**Monetization.** `AdsManager` and `StoreManager` are interfaces. Without ad unit IDs `DisabledAdsManager` is used and the
-UI shows no ad buttons. Entitlements are cached in the save, so purchases work offline, and are replaced after every
-successful sync with Google Play, so refunds take effect.
+**Monetization.** There are no ads. `StoreManager` sells one product, Premium. Entitlements are cached in the
+save, so purchases work offline, and are replaced after every successful sync with Google Play, so refunds take effect.
 
 ## Tests
 
 | Suite | Covers |
 | --- | --- |
 | `engine` | Rules, undo, solver against brute force, shuffle, scoring, all 100 shipped levels |
-| `app/data`, `app/monetization` | Economy, streaks, persistence on a real file, ad policy, signatures |
+| `app/data`, `app/monetization` | Economy, streaks, persistence on a real file, purchase signatures |
 | `GameViewModelTest` | Winning, resuming, boosters, dead ends, tutorial, failures |
 | `BoardLayoutTest` | Every level on six screen shapes |
 | `AppFlowTest` | The whole app through its real navigation; also writes `app/build/screenshots/*.png` |

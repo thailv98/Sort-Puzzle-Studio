@@ -34,11 +34,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sortpuzzle.studio.BuildConfig
 import com.sortpuzzle.studio.R
 import com.sortpuzzle.studio.game.LocalGame
-import com.sortpuzzle.studio.monetization.AdsManager
 import com.sortpuzzle.studio.ui.components.GameDialog
 import com.sortpuzzle.studio.ui.components.GameIcons
 import com.sortpuzzle.studio.ui.components.ItemImage
@@ -47,9 +45,7 @@ import com.sortpuzzle.studio.ui.components.TextButtonChunky
 import com.sortpuzzle.studio.ui.theme.GameColors
 
 @Composable
-fun SettingsScreen(menu: MenuViewModel, ads: AdsManager, onBack: () -> Unit, onAbout: () -> Unit) {
-    val privacyOptions by ads.privacyOptionsRequired.collectAsStateWithLifecycle()
-    val activity = LocalActivity.current
+fun SettingsScreen(menu: MenuViewModel, onBack: () -> Unit, onAbout: () -> Unit) {
     var confirmReset by rememberSaveable { mutableStateOf(false) }
 
     ProgressScreen(stringResource(R.string.settings), menu, onBack, showCoins = false) { progress ->
@@ -62,9 +58,6 @@ fun SettingsScreen(menu: MenuViewModel, ads: AdsManager, onBack: () -> Unit, onA
                 Toggle(GameIcons.Sound, stringResource(R.string.setting_sound), settings.sound, "sound") { on -> menu.updateSettings { it.copy(sound = on) } }
                 Toggle(GameIcons.Music, stringResource(R.string.setting_music), settings.music, "music") { on -> menu.updateSettings { it.copy(music = on) } }
                 Toggle(GameIcons.Vibration, stringResource(R.string.setting_vibration), settings.vibration, "vibration") { on -> menu.updateSettings { it.copy(vibration = on) } }
-            }
-            if (privacyOptions && activity != null) {
-                TextButtonChunky(stringResource(R.string.privacy_options), { ads.showPrivacyOptions(activity) }, Modifier.fillMaxWidth(), GameColors.Purple)
             }
             TextButtonChunky(stringResource(R.string.about), onAbout, Modifier.fillMaxWidth().testTag("about"), GameColors.Blue, GameIcons.Info)
             TextButtonChunky(stringResource(R.string.reset_progress), { confirmReset = true }, Modifier.fillMaxWidth().testTag("reset"), GameColors.Red, GameIcons.Restart)

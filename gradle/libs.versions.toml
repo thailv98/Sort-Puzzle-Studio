@@ -10,8 +10,6 @@ splashscreen = "1.2.0"
 navigation = "2.9.6"
 lifecycle = "2.9.4"
 datastore = "1.1.7"
-playServicesAds = "24.9.0"
-ump = "4.0.0"
 billing = "8.3.0"
 junit = "4.13.2"
 robolectric = "4.16"
@@ -36,8 +34,6 @@ compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
 compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
 compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
-play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "playServicesAds" }
-ump = { module = "com.google.android.ump:user-messaging-platform", version.ref = "ump" }
 billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billing" }
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }

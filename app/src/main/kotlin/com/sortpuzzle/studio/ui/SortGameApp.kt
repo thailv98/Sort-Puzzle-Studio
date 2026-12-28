@@ -1,6 +1,5 @@
 package com.sortpuzzle.studio.ui
 
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -78,7 +77,6 @@ private fun NavController.whenIdle(action: NavController.() -> Unit) {
 @Composable
 private fun SortNavHost(container: AppContainer) {
     val nav = rememberNavController()
-    val activity = LocalActivity.current
     val menu: MenuViewModel = viewModel(
         factory = remember(container) {
             viewModelFactory { initializer { MenuViewModel(container.progress, container.levels, container.scope) } }
@@ -86,12 +84,6 @@ private fun SortNavHost(container: AppContainer) {
     )
     val progress by menu.progress.collectAsStateWithLifecycle()
 
-    // Consent and ads wait until the first level is done, so nothing interrupts the first minutes.
-    val adsWelcome = progress?.results?.isNotEmpty() == true
-    LifecycleResumeEffect(adsWelcome) {
-        if (adsWelcome && activity != null) container.ads.start(activity)
-        onPauseOrDispose { }
-    }
     LifecycleResumeEffect(Unit) {
         container.shop.refresh()
         onPauseOrDispose { }
@@ -132,7 +124,7 @@ private fun SortNavHost(container: AppContainer) {
                 },
             )
             GameScreen(
-                game, menu, container.ads,
+                game, menu,
                 onBack = back,
                 onWon = { s ->
                     nav.navigate(Result(level, s.stars, s.points, s.moves, s.coins, s.isBest)) { popUpTo<Game> { inclusive = true } }
@@ -142,23 +134,21 @@ private fun SortNavHost(container: AppContainer) {
         composable<Result> { backStack ->
             val result = backStack.toRoute<Result>()
             ResultScreen(
-                result, menu, container.ads,
+                result, menu,
                 onNext = { next ->
                     nav.whenIdle {
-                        if (activity != null) container.interstitials.onLevelFinished(activity, result.level)
                         if (next == null) popBackStack()
                         else navigate(Game(next)) { popUpTo<Result> { inclusive = true } }
                     }
                 },
                 onHome = {
                     nav.whenIdle {
-                        if (activity != null) container.interstitials.onLevelFinished(activity, result.level)
                         popBackStack<Home>(inclusive = false)
                     }
                 },
             )
         }
-        composable<SettingsRoute> { SettingsScreen(menu, container.ads, onBack = back, onAbout = open(About)) }
+        composable<SettingsRoute> { SettingsScreen(menu, onBack = back, onAbout = open(About)) }
         composable<AchievementsRoute> { AchievementsScreen(menu, onBack = back) }
         composable<DailyRoute> { DailyRewardsScreen(menu, onBack = back) }
         composable<ShopRoute> { ShopScreen(menu, container.shop, container.storeConfig, onBack = back) }

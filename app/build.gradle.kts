@@ -18,11 +18,6 @@ fun secrets(fileName: String): (String) -> String {
 val monetization = secrets("monetization.properties")
 val signing = secrets("keystore.properties")
 
-// Public sample IDs from the AdMob documentation. They only ever serve test ads.
-val testAdMobAppId = "ca-app-pub-3940256099942544~3347511713"
-val testRewardedId = "ca-app-pub-3940256099942544/5224354917"
-val testInterstitialId = "ca-app-pub-3940256099942544/1033173712"
-
 android {
     namespace = "com.sortpuzzle.studio"
     compileSdk = 36
@@ -35,7 +30,6 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        buildConfigField("String", "PRODUCT_REMOVE_ADS", "\"${monetization("BILLING_REMOVE_ADS_ID").ifEmpty { "remove_ads" }}\"")
         buildConfigField("String", "PRODUCT_PREMIUM", "\"${monetization("BILLING_PREMIUM_ID").ifEmpty { "premium" }}\"")
         buildConfigField("String", "PLAY_LICENSE_KEY", "\"${monetization("PLAY_LICENSE_KEY")}\"")
         buildConfigField("String", "PRIVACY_POLICY_URL", "\"${monetization("PRIVACY_POLICY_URL")}\"")
@@ -55,20 +49,12 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["adMobAppId"] = testAdMobAppId
-            buildConfigField("String", "ADMOB_REWARDED_ID", "\"$testRewardedId\"")
-            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$testInterstitialId\"")
         }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
-            // The SDK refuses to start without a well-formed app ID, so the manifest falls back to
-            // the sample one. Empty unit IDs switch ads off entirely (see AdsConfig).
-            manifestPlaceholders["adMobAppId"] = monetization("ADMOB_APP_ID").ifEmpty { testAdMobAppId }
-            buildConfigField("String", "ADMOB_REWARDED_ID", "\"${monetization("ADMOB_REWARDED_ID")}\"")
-            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${monetization("ADMOB_INTERSTITIAL_ID")}\"")
         }
     }
 
@@ -127,8 +113,6 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
-    implementation(libs.play.services.ads)
-    implementation(libs.ump)
     implementation(libs.billing.ktx)
 
     debugImplementation(libs.compose.ui.test.manifest)

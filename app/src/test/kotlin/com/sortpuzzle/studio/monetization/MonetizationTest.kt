@@ -1,6 +1,5 @@
 package com.sortpuzzle.studio.monetization
 
-import android.app.Activity
 import android.util.Base64
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.sortpuzzle.studio.data.Entitlements
@@ -9,45 +8,17 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.Robolectric
 import java.security.KeyPairGenerator
 import java.security.Signature
 
-class InterstitialPolicyTest {
-    private fun show(level: Int = 20, wins: Int = 3, since: Long? = null, adFree: Boolean = false) =
-        InterstitialPolicy.shouldShow(level, wins, since, adFree)
-
-    @Test fun `shows only after enough wins and time`() {
-        assertTrue(show())
-        assertFalse(show(wins = 2))
-        assertFalse(show(since = 149_999))
-        assertTrue(show(since = 150_000))
-    }
-
-    @Test fun `beginners and payers see none`() {
-        assertFalse(show(level = 5, wins = 10))
-        assertFalse(show(adFree = true, wins = 100))
-    }
-}
-
 @RunWith(AndroidJUnit4::class)
-class MonetizationConfigTest {
-
-    @Test fun `ads are off without unit ids`() {
-        assertFalse(AdsConfig("", "").enabled)
-        assertTrue(AdsConfig("x", "").enabled)
-        var result: Boolean? = null
-        val activity = Robolectric.buildActivity(Activity::class.java).get()
-        DisabledAdsManager.showRewarded(activity) { result = it }
-        assertEquals(false, result)
-        assertFalse(DisabledAdsManager.rewardedReady.value)
-    }
+class StoreTest {
 
     @Test fun `owned products map to entitlements and refunds revoke them`() {
-        val config = StoreConfig("remove_ads", "premium", "")
+        val config = StoreConfig("premium", "")
         assertEquals(Entitlements(), config.entitlementsFor(emptyList()))
-        assertTrue(config.entitlementsFor(listOf("remove_ads")).run { adFree && !premium })
-        assertTrue(config.entitlementsFor(listOf("premium")).run { adFree && premium })
+        assertEquals(Entitlements(), config.entitlementsFor(listOf("something_else")))
+        assertTrue(config.entitlementsFor(listOf("premium")).premium)
     }
 
     @Test fun `purchase signatures are checked`() {

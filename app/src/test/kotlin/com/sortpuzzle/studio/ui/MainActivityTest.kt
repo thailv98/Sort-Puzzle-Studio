@@ -17,7 +17,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
-/** The shipped wiring: real activity, real DataStore, real ads and billing classes without a backend. */
+/** The shipped wiring: real activity, real DataStore, real billing classes without a backend. */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xhdpi")
 class MainActivityTest {

@@ -60,7 +60,6 @@
     <string name="booster_owned">%1$s (%2$d)</string>
     <string name="buy_for">Buy for %1$d</string>
     <string name="not_enough_coins">Your coins: %1$d</string>
-    <string name="watch_ad">Watch an ad, get one free</string>
     <string name="not_now">Not now</string>
 
     <!-- Mechanics -->
@@ -83,7 +82,6 @@
     <string name="score">Score</string>
     <string name="reward">Reward</string>
     <string name="new_best">New best score!</string>
-    <string name="double_coins">Double the coins</string>
     <string name="next_level">Next level</string>
     <string name="replay">Replay</string>
     <string name="home">Home</string>
@@ -108,10 +106,8 @@
     <string name="style_glass">Glass jar</string>
     <string name="style_pail">Milk pail</string>
     <string name="style_bamboo">Bamboo</string>
-    <string name="remove_ads">Remove ads</string>
-    <string name="remove_ads_desc">No more ads between levels. Optional reward videos stay available.</string>
     <string name="premium">Premium</string>
-    <string name="premium_desc">No ads between levels, every basket style and double daily gifts.</string>
+    <string name="premium_desc">Every basket style and double daily gifts.</string>
     <string name="owned">Owned</string>
     <string name="restore">Restore purchases</string>
     <string name="store_unavailable">Google Play is not available right now. Everything else works offline.</string>
@@ -125,7 +121,6 @@
     <string name="setting_sound">Sound</string>
     <string name="setting_music">Music</string>
     <string name="setting_vibration">Vibration</string>
-    <string name="privacy_options">Ad privacy choices</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="reset_progress">Reset progress</string>
     <string name="reset_text">All levels, stars, coins and boosters start over. Purchases are kept.</string>

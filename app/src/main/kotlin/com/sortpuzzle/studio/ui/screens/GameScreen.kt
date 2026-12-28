@@ -3,7 +3,6 @@ package com.sortpuzzle.studio.ui.screens
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.View
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -63,7 +62,6 @@ import com.sortpuzzle.studio.data.Booster
 import com.sortpuzzle.studio.data.Economy
 import com.sortpuzzle.studio.data.WinSummary
 import com.sortpuzzle.studio.game.LocalGame
-import com.sortpuzzle.studio.monetization.AdsManager
 import com.sortpuzzle.studio.ui.board.BoardEffect
 import com.sortpuzzle.studio.ui.board.GameBoard
 import com.sortpuzzle.studio.ui.components.ChunkyButton
@@ -121,7 +119,6 @@ private fun View.perform(haptic: Haptic) {
 fun GameScreen(
     game: GameViewModel,
     menu: MenuViewModel,
-    ads: AdsManager,
     onBack: () -> Unit,
     onWon: (WinSummary) -> Unit,
 ) {
@@ -191,7 +188,7 @@ fun GameScreen(
             }
         }
     }
-    ui.overlay?.let { Overlay(it, ui, game, ads) }
+    ui.overlay?.let { Overlay(it, ui, game) }
 }
 
 @Composable
@@ -275,7 +272,7 @@ private fun Banner(ui: GameUiState, message: Int?, modifier: Modifier = Modifier
 }
 
 @Composable
-private fun Overlay(overlay: GameOverlay, ui: GameUiState, game: GameViewModel, ads: AdsManager) = when (overlay) {
+private fun Overlay(overlay: GameOverlay, ui: GameUiState, game: GameViewModel) = when (overlay) {
     is GameOverlay.Introduce -> GameDialog(stringResource(overlay.mechanic.title), game::dismissOverlay) {
         MechanicArt(overlay.mechanic)
         Text(stringResource(overlay.mechanic.explanation), style = MaterialTheme.typography.bodyLarge, color = GameColors.Ink, textAlign = TextAlign.Center)
@@ -296,8 +293,6 @@ private fun Overlay(overlay: GameOverlay, ui: GameUiState, game: GameViewModel, 
     is GameOverlay.GetBooster -> {
         val booster = overlay.booster
         val price = Economy.boosterPrices.getValue(booster)
-        val activity = LocalActivity.current
-        val adReady by ads.rewardedReady.collectAsStateWithLifecycle()
         GameDialog(stringResource(booster.label), game::dismissOverlay) {
             Icon(booster.icon, null, Modifier.size(56.dp), tint = GameColors.Orange)
             Text(stringResource(booster.explanation), style = MaterialTheme.typography.bodyLarge, color = GameColors.Ink, textAlign = TextAlign.Center)
@@ -307,11 +302,6 @@ private fun Overlay(overlay: GameOverlay, ui: GameUiState, game: GameViewModel, 
                 Text(stringResource(R.string.buy_for, price))
             }
             if (ui.coins < price) Text(stringResource(R.string.not_enough_coins, ui.coins), style = MaterialTheme.typography.bodyMedium, color = GameColors.InkSoft)
-            if (adReady && activity != null) TextButtonChunky(
-                stringResource(R.string.watch_ad),
-                { ads.showRewarded(activity) { earned -> if (earned) game.onBoosterEarned(booster) } },
-                Modifier.fillMaxWidth().testTag("watch_ad"), GameColors.Purple, GameIcons.Video,
-            )
             TextButtonChunky(stringResource(R.string.not_now), game::dismissOverlay, Modifier.fillMaxWidth(), GameColors.Blue)
         }
     }

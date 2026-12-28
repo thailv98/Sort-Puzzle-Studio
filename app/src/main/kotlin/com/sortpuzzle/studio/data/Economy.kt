@@ -60,7 +60,6 @@ object Economy {
             results = progress.results + (levelId to best),
             coins = progress.coins + coins,
             stats = progress.stats.copy(wins = progress.stats.wins + 1),
-            winsSinceInterstitial = progress.winsSinceInterstitial + 1,
             session = null,
         )
         return updated to WinSummary(score.stars, score.points, moves, coins, previous != null && score.points > previous.bestPoints)

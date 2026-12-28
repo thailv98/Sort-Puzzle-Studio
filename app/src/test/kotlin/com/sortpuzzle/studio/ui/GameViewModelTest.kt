@@ -182,7 +182,7 @@ class GameViewModelTest {
         assertEquals(0, game.board.moves)
     }
 
-    @Test fun `an empty booster can be bought or earned`() = test {
+    @Test fun `an empty booster can be bought`() = test {
         val game = open(9, PlayerProgress(coins = 30, boosters = emptyMap()))
         game.vm.useBooster(Booster.HINT)
         assertEquals(GameOverlay.GetBooster(Booster.HINT), game.ui.overlay)
@@ -193,8 +193,6 @@ class GameViewModelTest {
         game.vm.useBooster(Booster.SHUFFLE)
         game.vm.buyBooster(Booster.SHUFFLE); settle()
         assertNotNull("too expensive, so the offer stays open", game.ui.overlay)
-        game.vm.onBoosterEarned(Booster.SHUFFLE); settle()
-        assertEquals(1, game.ui.boosters[Booster.SHUFFLE])
     }
 
     @Test fun `a dead end is reported without charging the hint`() = test {

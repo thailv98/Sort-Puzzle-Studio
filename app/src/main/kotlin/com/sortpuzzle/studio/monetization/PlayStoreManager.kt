@@ -33,7 +33,7 @@ import java.security.Signature
 import java.security.spec.X509EncodedKeySpec
 
 /**
- * Google Play Billing for the two one-time products.
+ * Google Play Billing for the one-time Premium product.
  *
  * @param onEntitlements receives the full set of owned products after every successful sync, so
  * refunds revoke access just as purchases grant it.

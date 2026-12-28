@@ -104,7 +104,7 @@ Some tests describe `main`'s rule and campaign (group moves, 15 types, three wor
 
 ### 7. Monetization
 
-Every game needs its own AdMob app, ad units and Play products. Create a `monetization.properties` per game. It is not in Git, so
+Every game needs its own Play product. Create a `monetization.properties` per game. It is not in Git, so
 keep one copy per clone (a separate `git worktree` per game makes this easy).
 
 ### 8. Store graphics
@@ -147,4 +147,4 @@ Items become layers of colour, which needs one change to shared code:
 - [ ] No fruit left: `grep -rniE "fruit|basket" app/src/main`
 - [ ] Same rule in the app, generator and tests
 - [ ] New level pack, all tests green
-- [ ] Own ad units, products and privacy policy
+- [ ] Own Play product and privacy policy

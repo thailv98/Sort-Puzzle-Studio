@@ -201,7 +201,6 @@ private fun StoreOffers(progress: PlayerProgress, shop: StoreManager, config: St
             }
         }
 
-    offer(config.removeAdsId, GameIcons.Video, GameColors.Red, R.string.remove_ads, R.string.remove_ads_desc, progress.entitlements.adFree)
     offer(config.premiumId, GameIcons.Trophy, GameColors.GoldDeep, R.string.premium, R.string.premium_desc, progress.entitlements.premium)
     if (state is StoreState.Unavailable) {
         Text(stringResource(R.string.store_unavailable), color = GameColors.InkSoft, style = MaterialTheme.typography.bodyMedium)

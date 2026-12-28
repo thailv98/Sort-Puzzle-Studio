@@ -29,7 +29,6 @@ class MenuViewModel(
     fun claimDaily() = launch { progressManager.claimDaily(today()) }
     fun claimAchievement(id: String) = launch { progressManager.claimAchievement(id) }
     fun buyBooster(booster: Booster) = launch { progressManager.buyBooster(booster) }
-    fun grantCoins(amount: Int) = launch { progressManager.grant(Reward(coins = amount)) }
     fun selectContainerStyle(id: String?) = launch { progressManager.setContainerStyle(id) }
     fun updateSettings(change: (Settings) -> Settings) = launch { progressManager.updateSettings(change) }
     fun resetProgress() = launch { progressManager.resetProgress() }

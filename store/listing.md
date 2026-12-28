@@ -39,9 +39,9 @@ Tap or drag. There is no timer and undo is always free, so take all the time you
 Earn up to three stars per level, unlock new basket styles, complete achievements and pick up a daily gift.
 
 ✈️ PLAY OFFLINE
-No account and no internet connection needed.
+No ads, no account and no internet connection needed.
 
-Fruity Sort is free to play and contains ads and optional in-app purchases. "Remove ads" switches off the ads between levels; reward videos remain optional.
+Fruity Sort is free to play, has no ads and offers one optional in-app purchase.
 ```
 
 ## Tiếng Việt (vi)
@@ -83,22 +83,14 @@ Chạm hoặc kéo thả. Không giới hạn thời gian, hoàn tác luôn mi�
 Nhận tối đa ba sao mỗi màn, mở khóa kiểu giỏ mới, hoàn thành thành tích và nhận quà mỗi ngày.
 
 ✈️ CHƠI KHÔNG CẦN MẠNG
-Không cần tài khoản, không cần kết nối internet.
+Không quảng cáo, không cần tài khoản, không cần kết nối internet.
 
-Trò chơi miễn phí, có quảng cáo và giao dịch mua trong ứng dụng không bắt buộc. Gói "Remove ads" tắt quảng cáo giữa các màn; video nhận thưởng vẫn là tùy chọn. Giao diện trò chơi hiện bằng tiếng Anh.
+Trò chơi miễn phí, không có quảng cáo, có một giao dịch mua trong ứng dụng không bắt buộc. Giao diện trò chơi hiện bằng tiếng Anh.
 ```
 
-## Data safety form
+## Play Console answers
 
-Check the answers against Google's current AdMob disclosure before submitting.
-
-| Data | Collected / shared | Purpose |
-| --- | --- | --- |
-| Approximate location (from the IP address) | Yes / yes | Advertising, analytics, fraud prevention |
-| App interactions | Yes / yes | Advertising, analytics, fraud prevention |
-| Diagnostics | Yes / yes | Advertising, analytics, fraud prevention |
-| Device or other IDs (advertising ID) | Yes / yes | Advertising, analytics, fraud prevention |
-
-- Encrypted in transit: yes. Account creation: none.
-- Collected by the Google Mobile Ads SDK, not by the developer. Without AdMob IDs the build requests no ads.
-- "Contains ads": yes. "Advertising ID": yes, for advertising.
+- Contains ads: no. Uses the advertising ID: no.
+- In-app purchases: yes (Premium).
+- Data safety: the app collects and shares no user data. Purchases are handled by Google Play. Compare with Google's current
+  guidance for Play Billing before submitting.
