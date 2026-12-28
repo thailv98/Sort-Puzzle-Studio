@@ -107,7 +107,12 @@ Some tests describe `main`'s rule and campaign (group moves, 15 types, three wor
 Every game needs its own AdMob app, ad units and Play products. Create a `monetization.properties` per game. It is not in Git, so
 keep one copy per clone (a separate `git worktree` per game makes this easy).
 
-### 8. Verify
+### 8. Store graphics
+
+`StoreGraphicsTest` paints the Play icon and feature graphic into `app/build/screenshots/store/`. Point it at the new game, run it,
+copy the results to `store/` and rewrite `store/listing.md` and `store/privacy-policy.html`.
+
+### 9. Verify
 
 ```bash
 ./gradlew :engine:test :app:testDebugUnitTest :app:lintRelease :app:bundleRelease

@@ -62,7 +62,7 @@ Unsigned files cannot be installed or uploaded.
 2. Run the tests and lint.
 3. Play Console: create the one-time products `remove_ads` and `premium` and activate them.
 4. AdMob: create the app, one rewarded and one interstitial unit, and a consent message under *Privacy & messaging*.
-5. Publish a privacy policy, set `PRIVACY_POLICY_URL`, and fill in the *Data safety* form. The ads library collects the advertising ID.
+5. Use the graphics and texts in `store/`. Fill in the bracketed fields of `store/privacy-policy.html`, publish it, set `PRIVACY_POLICY_URL`, and fill in the *Data safety* form. The ads library collects the advertising ID.
 6. Choose the target age group carefully. Cartoon fruit may appeal to children; if the audience includes them, Google's
    Families policy applies and the ad requests must be configured for it.
 7. Upload to internal testing. Test purchases with a licence tester, a refund, a real ad unit on a registered test device,
